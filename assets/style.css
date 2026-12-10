@@ -3,7 +3,7 @@
    바탕은 하늘색 그라데이션, 강조색은 빨간 펜(--pen) 하나, 버튼은 잉크색. */
 /* @@글꼴 시작 */
 /* 글꼴: 이 사이트에 나오는 글자·아이콘만 남겨 직접 올린다(_build/fonts.py 가 만든 블록 — 손으로 고치지 말 것) */
-@font-face{font-family:"Noto Sans KR";src:url(fonts/noto-kr.woff2?v=779e6461) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Noto Sans KR";src:url(fonts/noto-kr.woff2?v=edbae68a) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Inter";src:url(fonts/inter.woff2?v=fec6a887) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Nanum Pen Script";src:url(fonts/nanum-pen.woff2?v=e3ba27ef) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Phosphor";src:url(fonts/phosphor.woff2?v=14c1ee7b) format("woff2");font-weight:400;font-display:block}
@@ -778,6 +778,7 @@ button.spine:focus-visible{outline:2px solid var(--pen);outline-offset:3px}
 .foot .tagline{color:var(--ink-3);margin-top:8px}
 .foot-links{display:flex;flex-wrap:wrap;gap:10px}
 .foot-links a:hover{border-color:var(--ink);color:var(--ink)}
+.foot-branch{margin-top:28px}
 .biz{margin-top:40px;font-size:13px;color:var(--ink-3);line-height:1.9}
 /* 맨 아래: 수강료·환불 규정은 스크롤 흐름에 없고, 체크해야 열린다(JS 없이도 동작) */
 .fee{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
