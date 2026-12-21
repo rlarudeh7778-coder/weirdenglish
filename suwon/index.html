@@ -42,7 +42,9 @@ h1{font-size:clamp(26px,7vw,36px);line-height:1.3;margin:0 0 14px;letter-spacing
 .lead{color:var(--ink-2);margin:0 0 22px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px;flex:1 1 200px}
-.btn-p{background:var(--pen);color:#fff}.btn-s{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-p{background:var(--pen);color:#fff}.btn-s{border:1.5px solid var(--ink);color:var(--ink)}.btn-k{background:#FEE500;color:#191600}
+.price{margin:0 0 18px;padding:10px 14px;border:1.5px solid var(--ink);border-radius:12px;background:var(--sheet);font-size:15px;color:var(--ink-2)}.price b{color:var(--ink);font-size:17px}
+.place-link{margin:6px 0 0;font-size:14px}.place-link a{color:var(--ink-3)}
 section{padding:28px 0;border-bottom:1px solid var(--line)}
 h2{font-size:21px;margin:0 0 14px;letter-spacing:-.01em}
 ul.pts{margin:0;padding:0;list-style:none;display:grid;gap:10px}
@@ -59,8 +61,8 @@ details p{margin:0 0 14px;color:var(--ink-2)}
 .others{display:flex;flex-wrap:wrap;gap:8px}
 .others a{font-size:15px;font-weight:700;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--sheet)}
 footer{padding:28px 0 110px;color:var(--ink-3);font-size:13px}
-.mbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-.mbar .btn{width:100%;max-width:720px;margin:0 auto;display:flex}
+.mbar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;gap:10px}
+.mbar .btn{flex:1;min-width:0;padding:0 12px;font-size:15px}
 @media (min-width:760px){.mbar{display:none}footer{padding-bottom:40px}}
 </style>
 </head>
@@ -71,7 +73,9 @@ footer{padding:28px 0 110px;color:var(--ink-3);font-size:13px}
 <p class="tag">수원 · 경기 수원시 팔달구 지동</p>
 <h1>수원영어회화 이상한영어</h1>
 <p class="lead">수원영어회화 이상한영어는 수원에서 영어 말하기를 다시 시작하려는 성인을 위한 원어민 일대일 화상 영어회화입니다. 수업은 모두 온라인으로 진행되어 팔달구, 영통구, 권선구, 장안구 등 수원 어디에서나 집이나 회사에서 들으실 수 있습니다.</p>
-<div class="btns"><a class="btn btn-p" href="https://weirdenglish.co.kr/#cta">무료 체험 수업 신청</a><a class="btn btn-s" href="https://map.naver.com/p/entry/place/3608267564" target="_blank" rel="noopener">네이버 플레이스에서 보기</a></div>
+<p class="price">수강료 <b>월 10만원대부터</b> · 하루 3천원대 · 첫 수업 무료 체험</p>
+<div class="btns"><a class="btn btn-p" href="https://weirdenglish.co.kr/#cta">무료 체험 수업 신청</a><a class="btn btn-k" href="https://pf.kakao.com/_Vgdzb/chat" target="_blank" rel="noopener">카카오 상담 바로가기</a></div>
+<p class="place-link"><a href="https://map.naver.com/p/entry/place/3608267564" target="_blank" rel="noopener">네이버 플레이스에서 보기 →</a></p>
 </div>
 <section>
 <h2>이런 수업입니다</h2>
@@ -114,8 +118,9 @@ footer{padding:28px 0 110px;color:var(--ink-3);font-size:13px}
 </section>
 </main>
 <footer><div class="wrap">이상한영어 · 대표 김경도 · 본사 서울특별시 금천구 남부순환로 1266, 412호(가산동) · <a href="/">이상한영어 홈페이지</a> · <a href="https://www.youtube.com/@%EC%9D%B4%EC%83%81%ED%95%9C%EC%98%81%EC%96%B4" target="_blank" rel="noopener">유튜브 이상한영어</a></div></footer>
-<div class="mbar"><a class="btn btn-p" href="https://weirdenglish.co.kr/#cta">무료 체험 수업 신청</a></div>
+<div class="mbar"><a class="btn btn-k" href="https://pf.kakao.com/_Vgdzb/chat" target="_blank" rel="noopener">카카오 상담</a><a class="btn btn-p" href="https://weirdenglish.co.kr/#cta">무료 체험 신청</a></div>
 <script src="https://wcs.pstatic.net/wcslog.js"></script>
 <script>if(!window.wcs_add) window.wcs_add = {}; wcs_add["wa"] = "2569d2bd4a9d2c0"; if(window.wcs) { wcs_do(); }</script>
+<script src="/assets/conv.js"></script>
 </body>
 </html>

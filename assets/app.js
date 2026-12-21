@@ -149,16 +149,20 @@
     setMode();
   })();
 
-  /* ---------- 휴대폰 첫 방문 표지(모양·시간은 CSS): 끝나거나 누르면 걷어 낸다 ---------- */
-  // 스크립트가 늦게 돌아도 놓치지 않게 「끝났다는 신호」 대신 애니메이션의 끝(finished)을 기다린다(이미 끝났으면 바로 걷힌다)
-  const intro = $('#intro');
-  const dropIntro = () => { intro.remove(); root.classList.remove('intro-on'); };
-  const out = getComputedStyle(intro).display !== 'none' && intro.getAnimations ? intro.getAnimations().find((a) => a.animationName === 'introOut') : null;   // 못 찾으면 표지 없이 바로
-  if (!out) dropIntro();
-  else {
-    out.finished.then(dropIntro, () => {});
-    intro.addEventListener('click', () => intro.animate({ opacity: [1, 0] }, { duration: 250, easing: 'ease' }).finished.then(dropIntro));
-  }
+  /* ---------- 아래 고정 바(카카오 상담 + 무료 체험): 첫 화면 버튼이 안 보이고 신청서도 안 보일 때만 ----------
+     외부 라이브러리(GSAP) 없이 IntersectionObserver 하나로 — 라이브러리를 못 받아도 바는 뜬다 */
+  (() => {
+    const bar = $('#mbar'), heroBtns = $('.hero-copy .hero-cta'), form = $('#cta');
+    if (!bar || !heroBtns || !form || !('IntersectionObserver' in window)) { bar && bar.classList.add('show'); return; }
+    const seen = new Map([[heroBtns, true], [form, false]]);
+    const update = (es) => {
+      es.forEach((e) => seen.set(e.target, e.isIntersecting));
+      bar.classList.toggle('show', !seen.get(heroBtns) && !seen.get(form));
+    };
+    new IntersectionObserver(update).observe(heroBtns);
+    new IntersectionObserver(update, { rootMargin: '0px 0px -20% 0px' }).observe(form);
+  })();
+
 
   initForm();
   initEar();
@@ -418,8 +422,6 @@
     ScrollTrigger.create({ trigger: box, start: 'top bottom', end: 'bottom top', onToggle: (s) => (s.isActive ? tl.play() : tl.pause()) });
   })();
 
-  ScrollTrigger.create({ trigger: '#journey', start: 'top bottom', endTrigger: '#cta', end: 'top 80%', toggleClass: { targets: '#mbar', className: 'show' } });
-
   document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
 
   /* ================= 도우미 ================= */
@@ -636,8 +638,9 @@
         if (!j.success) throw new Error(j.message || '전송 실패');
         $('#doneName').textContent = name;
         $('#formSheet').classList.add('done');
+        window.weConv && window.weConv('lead');
       } catch (err) {
-        msg.textContent = '전송 중 문제가 생겼습니다. 오른쪽 아래 카카오 채팅으로 남겨 주세요.';
+        msg.textContent = '전송 중 문제가 생겼습니다. 카카오 상담으로 남겨 주세요.';
         btn.disabled = false;
         btn.firstChild.textContent = '무료 체험 신청 ';
       } finally {
