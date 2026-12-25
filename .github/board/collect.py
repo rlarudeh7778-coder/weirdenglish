@@ -65,7 +65,7 @@ def main(path):
     rows.sort(key=lambda r: (order[r["lv"]], not r.get("low"), -(r["days"][-1]["imp"] if "days" in r else 0)))
     iv = os.urandom(12); k = C["board"]
     ct = AESGCM(base64.urlsafe_b64decode(k + "=" * (-len(k) % 4))).encrypt(
-        iv, json.dumps({"at": now.isoformat(timespec="seconds"), "rows": rows}, ensure_ascii=False).encode(), None)
+        iv, json.dumps({"at": now.isoformat(timespec="seconds"), "title": C.get("title", ""), "rows": rows}, ensure_ascii=False).encode(), None)
     with open(path, "w") as f:
         json.dump({"iv": base64.b64encode(iv).decode(), "ct": base64.b64encode(ct).decode()}, f)
 

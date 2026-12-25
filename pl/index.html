@@ -20,12 +20,13 @@ const cell=(k,v,c)=>{const d=el('div');d.append(el('span','',k),el('b',c,v));ret
 const day=d=>+d.slice(5,7)+'/'+ +d.slice(8);
 async function load(){try{
  const k=location.hash.slice(1);if(!k)return m.replaceChildren(el('h1','','받은 링크 전체를 눌러서 열어 주세요'));
- const r=await fetch('https://raw.githubusercontent.com/rlarudeh7778-coder/weirdenglish/board-data/data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+ const r=await fetch('https://raw.githubusercontent.com/rlarudeh7778-coder/weirdenglish/board-data/'+(location.search=='?me'?'me':'data')+'.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
  const key=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
  show(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},key,b64(j.ct)))));
 }catch(e){m.replaceChildren(el('h1','','지금은 못 불러왔어요'),el('p','sub','잠시 뒤 다시 열어 주세요. 계속 안 되면 링크가 잘렸는지 확인해 주세요.'))}}
 function show(D){m.replaceChildren();const at=new Date(D.at),R=D.rows,G=R.filter(r=>r.days),on=R.filter(r=>r.lv=='ok').length,
  bad=R.filter(r=>r.lv=='bad'||r.lv=='err').length,low=R.filter(r=>r.low).length,sum=f=>G.reduce((a,r)=>a+r.days.at(-1)[f],0),d0=D.at.slice(0,10);
+ if(D.title)m.append(el('p','sub',D.title));
  m.append(el('h1','',bad?`${bad}곳을 확인해야 해요`:low?`${low}곳 충전이 필요해요`:on==R.length?`${on}곳 모두 잘 뜨고 있어요`:`${R.length}곳 중 ${on}곳이 뜨고 있어요`));
  const old=Date.now()-at>3*36e5;m.append(el('p',old?'old':'sub',`${day(d0)} ${at.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})} 기준`+(old?' · 업데이트가 멈춘 지 오래됐어요':'')));
  const t=el('div','tot');t.append(cell('노출',W(sum('imp'))+'번'),cell('클릭',W(sum('clk'))+'번'),cell('쓴 돈',W(sum('won'))+'원'));m.append(t);

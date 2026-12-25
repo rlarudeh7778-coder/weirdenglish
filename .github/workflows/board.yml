@@ -16,16 +16,28 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m venv /tmp/v && /tmp/v/bin/pip -q install cryptography
-      - run: mkdir /tmp/out && /tmp/v/bin/python .github/board/collect.py /tmp/out/data.json
+      - name: 읽기 (한쪽이 실패해도 다른 쪽은 올리고, 실패한 쪽은 지난 숫자를 남긴다)
+        id: read
         env:
-          BOARD_CONFIG: ${{ secrets.BOARD_CONFIG }}
+          DATA: ${{ secrets.BOARD_CONFIG }}
+          ME: ${{ secrets.BOARD_CONFIG_ME }}
+        run: |
+          mkdir /tmp/out
+          git fetch -q --depth 1 origin board-data
+          for f in data me; do git show FETCH_HEAD:$f.json > /tmp/out/$f.json || rm /tmp/out/$f.json; done
+          failed=0
+          BOARD_CONFIG="$DATA" /tmp/v/bin/python .github/board/collect.py /tmp/out/data.json || failed=1
+          if [ -n "$ME" ]; then BOARD_CONFIG="$ME" /tmp/v/bin/python .github/board/collect.py /tmp/out/me.json || failed=1; fi
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
       - name: 최신 한 장만 남기고 올리기
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -q --orphan board-data
+          git checkout -q --orphan board-new
           git rm -rfq --cached .
-          cp /tmp/out/data.json data.json
-          git add -f data.json
+          cp /tmp/out/*.json .
+          git add -f $(cd /tmp/out && ls *.json)
           git commit -qm "현황 갱신"
-          git push -qf origin board-data
+          git push -qf origin HEAD:board-data
+      - if: steps.read.outputs.failed == '1'
+        run: echo "못 읽은 쪽이 있음" && exit 1
