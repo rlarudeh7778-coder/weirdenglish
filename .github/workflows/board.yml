@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/board/**", ".github/workflows/board.yml"]
 permissions:
   contents: write
 concurrency: board
