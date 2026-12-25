@@ -1,3 +1,4 @@
+# 비밀값 두 개: BOARD_CONFIG → data.json(/pl/), BOARD_CONFIG_ME → me.json(/pl/?me)
 name: board
 on:
   schedule:
