@@ -1,0 +1,40 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>광고 현황</title>
+<style>
+:root{--bg:#f4f5f2;--card:#fff;--ink:#1d2420;--sub:#626b65;--line:#e2e5df;--ok:#137a43;--bad:#c2321f;--wait:#8a5a00}
+@media(prefers-color-scheme:dark){:root{--bg:#141715;--card:#1e2320;--ink:#eef1ee;--sub:#a3ada6;--line:#313833;--ok:#5fcf90;--bad:#ff8d7a;--wait:#f0bd5c}}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.5 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all}
+main{max-width:560px;margin:auto;padding:24px 16px 40px}h1{font-size:25px;line-height:1.35}.sub{color:var(--sub);font-size:14px}
+.tot{display:flex;gap:28px;margin:18px 0}.tot b{display:block;font-size:22px}
+.old{color:var(--bad);font-weight:700}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px}
+.h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.h b{font-size:18px}.s{font-size:14px;font-weight:700;text-align:right}
+.ok{color:var(--ok)}.bad,.err{color:var(--bad)}.wait{color:var(--wait)}
+.n{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;margin-top:10px}.n span,.tot span{color:var(--sub);font-size:13px;display:block}.n b{font-size:17px}
+details{margin-top:8px}summary{color:var(--sub);font-size:14px;cursor:pointer;padding:6px 0}table{width:100%;border-collapse:collapse;font-size:14px}th{color:var(--sub);font-weight:400}th,td{text-align:right;padding:5px 0;border-top:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+button{width:100%;margin-top:18px;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700}
+</style></head><body><main id="m"><p class="sub">불러오는 중…</p></main><script>
+const m=document.getElementById('m'),W=n=>n.toLocaleString('ko-KR'),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},
+b64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const cell=(k,v,c)=>{const d=el('div');d.append(el('span','',k),el('b',c,v));return d};
+const day=d=>+d.slice(5,7)+'/'+ +d.slice(8);
+async function load(){try{
+ const k=location.hash.slice(1);if(!k)return m.replaceChildren(el('h1','','받은 링크 전체를 눌러서 열어 주세요'));
+ const r=await fetch('https://raw.githubusercontent.com/rlarudeh7778-coder/weirdenglish/board-data/data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();
+ const key=await crypto.subtle.importKey('raw',b64(k),'AES-GCM',false,['decrypt']);
+ show(JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(j.iv)},key,b64(j.ct)))));
+}catch(e){m.replaceChildren(el('h1','','지금은 못 불러왔어요'),el('p','sub','잠시 뒤 다시 열어 주세요. 계속 안 되면 링크가 잘렸는지 확인해 주세요.'))}}
+function show(D){m.replaceChildren();const at=new Date(D.at),R=D.rows,G=R.filter(r=>r.days),on=R.filter(r=>r.lv=='ok').length,
+ bad=R.filter(r=>r.lv=='bad'||r.lv=='err').length,low=R.filter(r=>r.low).length,sum=f=>G.reduce((a,r)=>a+r.days.at(-1)[f],0),d0=D.at.slice(0,10);
+ m.append(el('h1','',bad?`${bad}곳을 확인해야 해요`:low?`${low}곳 충전이 필요해요`:on==R.length?`${on}곳 모두 잘 뜨고 있어요`:`${R.length}곳 중 ${on}곳이 뜨고 있어요`));
+ const old=Date.now()-at>3*36e5;m.append(el('p',old?'old':'sub',`${day(d0)} ${at.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})} 기준`+(old?' · 업데이트가 멈춘 지 오래됐어요':'')));
+ const t=el('div','tot');t.append(cell('노출',W(sum('imp'))+'번'),cell('클릭',W(sum('clk'))+'번'),cell('쓴 돈',W(sum('won'))+'원'));m.append(t);
+ for(const r of R){const c=el('section','c'),h=el('div','h');h.append(el('b','',r.name),el('span','s '+r.lv,r.msg));c.append(h);
+  if(r.days){const x=r.days.at(-1),n=el('div','n');n.append(cell('노출',W(x.imp)+'번'),cell('평균 순위',x.rank?x.rank+'위':'-'),cell('클릭',W(x.clk)+'번'),cell(r.low?'남은 돈 · 충전':'남은 돈',W(r.money)+'원',r.low?'bad':''));c.append(n);
+   const d=el('details'),T=el('table'),hr=el('tr');['날짜','노출','순위','클릭','쓴 돈'].forEach(s=>hr.append(el('th','',s)));T.append(hr);
+   [...r.days].reverse().forEach(y=>{const q=el('tr');[day(y.d),W(y.imp),y.rank??'-',W(y.clk),W(y.won)+'원'].forEach(s=>q.append(el('td','',s)));T.append(q)});
+   d.append(el('summary','','최근 7일 보기'),T);c.append(d)}
+  m.append(c)}
+ const b=el('button','','새로고침');b.onclick=load;m.append(b)}
+load();
+</script></body></html>

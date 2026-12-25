@@ -1,0 +1,28 @@
+name: board
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: board
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m venv /tmp/v && /tmp/v/bin/pip -q install cryptography
+      - run: mkdir /tmp/out && /tmp/v/bin/python .github/board/collect.py /tmp/out/data.json
+        env:
+          BOARD_CONFIG: ${{ secrets.BOARD_CONFIG }}
+      - name: 최신 한 장만 남기고 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan board-data
+          git rm -rfq --cached .
+          cp /tmp/out/data.json data.json
+          git add -f data.json
+          git commit -qm "현황 갱신"
+          git push -qf origin board-data
